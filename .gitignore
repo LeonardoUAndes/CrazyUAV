@@ -6,3 +6,32 @@
 crazyswarm2_ws/*
 !crazyswarm2_ws/src/
 *.csv
+
+# ROS 2 / colcon
+**/build/
+**/install/
+**/log/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Simulation outputs
+experiments/results/
+*.bag
+*.db3
+*.mcap
+
+# Temporary files
+*.tmp
+*.swp
