@@ -3,7 +3,7 @@ fileversion: 1
 
 robots:
   cf_1: #BLUE
-    enabled: true
+    enabled: false
     uri: radio://0/80/2M/E7E7E7E7E7 
     initial_position: [0.0, 0.0, 0.0]
     type: cf21  # see robot_types
@@ -16,7 +16,7 @@ robots:
         left: 4
 
   cf_2: #YELLOW
-    enabled: false
+    enabled: true
     initial_position: [0.0, 0.0, 0.0]
     uri: radio://0/80/2M/E7E7E7E7E8
     type: cf21  

@@ -1,11 +1,11 @@
 .vscode/
 .devcontainer/
 .claude/
+.idea/
 
 # Ignore crazyswarm2_ws build artifacts, keep src
 crazyswarm2_ws/*
 !crazyswarm2_ws/src/
-*.csv
 
 # ROS 2 / colcon
 **/build/
@@ -27,7 +27,12 @@ venv/
 .idea/
 
 # Simulation outputs
-experiments/results/
+/experiments/*
+!/experiments/scripts/
+!/experiments/scripts/**
+
+# Data type
+*.csv
 *.bag
 *.db3
 *.mcap

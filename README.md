@@ -421,3 +421,58 @@ The model predictive control example from [1] has been moved to a separate [repo
 | 1.1 | Added receiver thread for CFLib UdpDriver, new thrust upgrade model to Gazebo, and a seperate MPC solver thread with a queue for storing the controls. |
 | 1.2 | Merge crazyflie-firmware with commits up to [dbb09b5](https://github.com/bitcraze/crazyflie-firmware/commit/dbb09b5ca16f0ddf63e98d2c44d247a3aa15f056), update submodule motion_capture_tracking to version 1.0.5, fixed Gazebo sending external pose to firmware (wasn't receiving orientation), cleaned up launch scripts, removed some firmware module copies for sitl. |
 | 1.3 | Rewritten CFLib UDP driver with threaded receiver and scan_interface for auto-discovery on ports 19850-19859, activity-based connection detection in Gazebo plugin, added SITL deck and battery parameter stubs for cfclient compatibility, updated thrust upgrade model with cf2x_T350 parameters, added Crazyswarm2 as a submodule, added UDP support for the Crazyswarm2 C++ backend, added Crazyswarm2 attitude setpoints. |
+
+# Workspace Function
+
+## Crazyflie-firmware:
+It has the Simulation in the Loop (SITL) firmware for Gazebo/MuJoCo simulations. 
+
+## Workspaces:
+1. crazyswarm2_ws:  It is a fork of the crazyswarm2 workspace that works with SITL (CrazySim). Might need to 
+2. uav_test_ws: This is where you code should be implemented first. It has a callback to crazyswarm2_ws so that the ros2 launch files can be accesed. Use it as an example of how to put parameters and changes in sim/exp implementations.
+
+## scripts:
+It has the neccesary scripts of the Command Window in case you dont want to build packages and source ros2 workspaces.
+
+### Bashrc:
+Here is and example of how to introduce in your ```~/.bashrc```:
+
+```export CRAZYUAV_ROOT="$HOME/CrazyUAV"
+# CrazyUAV workspaces
+if [ -f "$HOME/CrazyUAV/scripts/env.sh" ]; then
+    source "$HOME/CrazyUAV/scripts/env.sh"
+fi
+
+# Default: Hardware environment
+export ROS_DOMAIN_ID=0
+export ROS_LOCALHOST_ONLY=0
+export CF_SIMULATION=False
+
+cf_sim() {
+    export ROS_DOMAIN_ID=42
+    export ROS_LOCALHOST_ONLY=1
+    export CF_SIMULATION=True
+    echo "CrazyUAV: Simulation mode"
+}
+
+cf_exp() {
+    export ROS_DOMAIN_ID=0
+    export ROS_LOCALHOST_ONLY=0
+    export CF_SIMULATION=False
+    echo "CrazyUAV: Hardware mode"
+}
+
+cf_run() {
+    local sim_time="${CF_SIMULATION:-False}"
+    ros2 run "$@" --ros-args -p use_sim_time:="$sim_time"
+}
+
+# Navigation
+cf_root() {
+    cd "$CRAZYUAV_ROOT"
+}
+
+cf_ws() {
+    cd "$CRAZYUAV_ROOT/uav_test_ws"
+}
+```
